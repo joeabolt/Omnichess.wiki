@@ -28,10 +28,6 @@ The ```+``` annotation allows a vector to repeat any number of times, but at lea
 
 As with fixed repetition, this can be applied to only one component. ```(1, 1+)``` notes all spaces that are one space away horizontally and at least one space away vertically.
 
-### Zero Repetition
-
-The ```?``` annotation can be applied immediately after either form of repetition annotation to allow it to repeat zero times. Despite this, the starting space is never included as part of the set this notation can describe. Therefore, ```(1, 0)+``` is the same as ```(1+, 0)``` is the same as ```(1, 0)+?``` is the same as ```(1+?, 0)```. However, ```(1, 1+?)``` is different from ```(1, 1+)``` because the former includes spaces one unit away horizontally from the starting space, and the latter does not.
-
 # Other Annotations
 
 ### Directional
@@ -53,11 +49,10 @@ The grasshopper moves like a queen in chess, but must hop over other pieces. Its
 
 For movement vectors, hop captures the piece hopped over, if it is not allied. For capture vectors, hop can capture pieces in a line, excepting the first in the line. Hop should probably only be used for movement.
 
-### Capture
-The ```c``` annotation can be appended to a movement vector only. It indicates that this piece, within the given vector set, can move to a piece's location and capture it as a single action. In chess, most pieces have this annotation.
-
-A chess pawn uses the ```c``` annotation for its diagonal forward capture. Its movement vectors are: ```(0, 1)d; (1, 1d)
-c```.
-
 ### Promote
 The ```p``` annotation can be appended to a movement vector only. It indicates that this piece, within the given vector set, can move to a location and promote itself as a single action.
+
+### Movement
+The ```m``` annotation can be appended to a capture vector only. It indicates that this piece, within the given vector set, can move to a piece's location and capture it as a single action. In chess, most pieces have this annotation on their capture vectors, and their capture vectors are otherwise identical to their movement vectors.
+
+A chess pawn uses the ```c``` annotation for its diagonal forward capture. Its capture vectors are: ```(1, 1d)m```.
