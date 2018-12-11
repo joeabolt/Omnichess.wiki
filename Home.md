@@ -1,0 +1,4 @@
+Welcome to the Omnichess wiki!
+
+This will get built out in more detail as the project goes on. For now, the only useful pages are as follows:
+* Specialized Vector Notation
