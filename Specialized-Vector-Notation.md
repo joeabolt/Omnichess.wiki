@@ -51,8 +51,3 @@ For movement vectors, hop captures the piece hopped over, if it is not allied. F
 
 ### Promote
 The ```p``` annotation can be appended to a movement vector only. It indicates that this piece, within the given vector set, can move to a location and promote itself as a single action.
-
-### Movement
-The ```m``` annotation can be appended to a capture vector only. It indicates that this piece, within the given vector set, can move to a piece's location and capture it as a single action. In chess, most pieces have this annotation on their capture vectors, and their capture vectors are otherwise identical to their movement vectors.
-
-A chess pawn uses the ```c``` annotation for its diagonal forward capture. Its capture vectors are: ```(1, 1d)m```.
