@@ -10,6 +10,12 @@ A larger number indicates a larger gap. ```(2, 0)``` are all spaces 2 spaces awa
 
 Numbers are not optional, so diagonals can be expressed with ```(1, 1)```, which indicates all spaces diagonally adjacent to the starting space.
 
+| | | | | |
+|---|---|:---:|---|---|
+| |```(1, 1)```|```(0, 1)```|```(1, 1)```| |
+|```(2, 0)```|```(1, 0)```|Start|```(1, 0)```|```(2, 0)```|
+| |```(1, 1)```|```(0, 1)``` |```(1, 1)```| |
+
 # Repetition
 
 A vector can be allowed to repeat one or more times to describe a larger set. 
@@ -35,6 +41,12 @@ The ```d``` annotation can be appended to a vector or vector component to indica
 
 For example, a piece that can only move forward would use ```(0, 1)d``` while a piece that can move forward or backward may use ```(0, 1)``` and a piece that can only move backward would use ```(0, -1)d```.
 
+| | | |
+|---|:---:|---|
+| |```(0, 1d)```| |
+| |p| |
+| | | |
+
 ### Jump
 The ```j``` annotation can be appended to a vector or vector component to indicate that intervening obstacles are ignored. For movement, this does not allow movement into an occupied space, but it allows movement over an occupied space. For capture, this allows ranged capture of a piece behind a piece (effectively makes all pins into forks). While ```j``` can be applied on a fixed-length vector, it usually does not make sense to, as it has no effect then. 
 
@@ -42,12 +54,24 @@ A simple example is ```(1, 2)j; (2, 1)j``` which describes a standard knight's m
 
 An archer with a capture vector of ```(0, 1)+j``` can ranged capture any piece in the same vertical line as it, even if other pieces are in the way.
 
+| | | | | |
+|---|---|:---:|---|---|
+| |```(1, 2)j```| |```(1, 2)j```| |
+|```(2, 1)j```| | | |```(2, 1)j```|
+| | |N| | |
+|```(2, 1)j```| | | |```(2, 1)j```|
+| |```(1, 2)j```| |```(1, 2)j```| |
+
 ### Hop
 The ```h``` annotation can be appended to a vector or vector component to indicate that the squares immediately past an intervening obstacle are the only squares included. This allows pieces to "hop" past other pieces.
 
 The grasshopper moves like a queen in chess, but must hop over other pieces. Its vectors are: ```(1, 0)+h; (0, 1)+h; (1, 1)+h```.
 
 For movement vectors, hop captures the piece hopped over, if it is not allied. For capture vectors, hop can capture pieces in a line, excepting the first in the line. Hop should probably only be used for movement.
+
+| | | | | | | |
+|---|---|---|---|---|---|---|
+|G| |p|```(1, 0)+h```| |p|```(1, 0)+h```|
 
 ### Promote
 The ```p``` annotation can be appended to a movement vector only. It indicates that this piece, within the given vector set, can move to a location and promote itself as a single action.
