@@ -72,6 +72,3 @@ For movement vectors, hop captures the piece hopped over, if it is not allied. F
 | | | | | | | |
 |---|---|---|---|---|---|---|
 |G| |p|```(1, 0)+h```| |p|```(1, 0)+h```|
-
-### Promote
-The ```p``` annotation can be appended to a movement vector only. It indicates that this piece, within the given vector set, can move to a location and promote itself as a single action.
