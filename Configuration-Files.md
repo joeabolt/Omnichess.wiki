@@ -1,5 +1,5 @@
 # Summary
-Configuration files are what tell Omnichess the rules of the game. They are JSON files that describe the board, the pieces that can appear on it, the players of the game, the ways the game can end, and the initial setup of the board. Since they can get rather complicated, this page will use a chess configuration file as an example. A few rules are changed slightly, and will be called out below (and hopefully fixed in future versions!). The full configuration file appears at the end of this page.
+Configuration files tell Omnichess the rules of the game. They are JSON files that describe the board, the pieces that can appear on it, the players of the game, the ways the game can end, and the initial setup of the board. Since they are complicated, this page will use a chess configuration file as an example. A few rules are changed slightly, and will be called out below (and hopefully fixed in future versions!). The full configuration file appears at the end of this page.
 
 # Overview
     {
@@ -15,7 +15,6 @@ The above lays out the general structure of a configuration file for Omnichess. 
 # The Board
     {
         "board": {
-            "dimensions": 2,
             "lengths": [8, 8],
             "adjacencyMatrix": null,
         },
@@ -23,9 +22,8 @@ The above lays out the general structure of a configuration file for Omnichess. 
     }
 
 The Board section defines the layout of the board. It is an object with three elements:
- * __Dimensions:__ This is the number of dimensions for the board. Right now, Omnichess only supports 2-dimensional games.
- * __Lengths:__ This is an array. It lists the length of the board in each dimension. Above, we define a board with 8 rows and 8 columns.
- * __Adjacency Matrix:__ If you want an ordinary, rectangular board, this argument can be left null. If you would like to define your own adjacency matrix, you may enter it here. A separate article will be written on adjacency matrices, and this will link to it.
+ * __Lengths:__ This is an array. It lists the length of the board in each dimension. Above, we define a board with 8 rows and 8 columns. "Higher" dimensions come first. In a three-dimensional board, the first number would be layers, the second would be rows, and the third would be columns.
+ * __Adjacency Matrix:__ If you want an ordinary, rectangular board, this argument should be left null. If you would like to define your own adjacency matrix, you may enter it here. A separate article will be written on adjacency matrices, and this will link to it.
 
 # The Pieces
     {
@@ -33,7 +31,8 @@ The Board section defines the layout of the board. It is an object with three el
             "move": "(1, 2)j; (2, 1)j",
             "capture": "",
             "moveCapture": "(1, 2)j; (2, 1)j",
-            "identifier": "N"
+            "identifier": "N",
+            "value": 1
         },
         {
             ...
@@ -41,12 +40,13 @@ The Board section defines the layout of the board. It is an object with three el
         ...
     }
 
-The Pieces section describes the pieces that the game can be played with. It is an array of objects, each of which has four properties (move, capture, moveCapture, and identifier). You only need to define each type of piece once. Although a game of chess has four knights, the above only has to be included once, not four times. The attributes for each piece type work as follows:
+The Pieces section describes the pieces that the game can be played with. It is an array of objects, each of which has five properties (move, capture, moveCapture, identifier, and value). You only need to define each type of piece once. Although a game of chess has four knights, the above only has to be included once, not four times. The attributes for each piece type work as follows:
 
  * __Move:__ This is a list of vectors describing where the piece can move.
  * __Capture:__ This is a list of vectors describing where the piece can capture. The piece does not need to move to capture these locations.
  * __MoveCapture:__ This is a list of vectors describing where the piece can capture by moving to that location. In chess, only pawns have a different list for Move and MoveCapture, and no piece has any Capture vectors.
  * __Identifier:__ How to display the piece on the board. It is strongly advised to use short names.
+ * __Value:__ The relative value of a piece. If omitted, defaults to 1. Used by the CPU to prefer capturing high-value pieces, and to prefer saving its own high-value pieces.
 
 For more advice on the vector notation used by the Omnichess project, look at [Specialized Vector Notation](https://github.com/joeabolt/Omnichess/wiki/Specialized-Vector-Notation).
 
@@ -57,7 +57,13 @@ For more advice on the vector notation used by the Omnichess project, look at [S
             "color": "#0088FF",
             "direction": [1, -1],
             "dropablePieces": "",
-            "capturedPieces": ""
+            "capturedPieces": "",
+            "isCPU": true,
+            "caution": 0.75,
+            "weightCapture": 0.8,
+            "weightMove": 0.2,
+            "weightControl": 0.8,
+            "weightInfluence": 0.2
         },
         {
             ...
@@ -72,6 +78,13 @@ The Players section describes the players of the game. Much like the pieces sect
  * __Direction:__ This is a direction adjusting what way is "forward" for a player. In this example, white starts at the bottom, so it's y-component is reversed (so "forward" is up, not down).
  * __Dropable Pieces:__ This was planned for supporting dropping pieces (as in Shogi). It has no function at present, and should be left blank, but must be present.
  * __Captured Pieces:__ Much like dropable pieces, this has no function at present, should be left blank, but must be present. 
+### CPU-only parameters
+ * __isCPU:__ If true, marks this player as a CPU.
+* __caution:__ A number between 0 and 1. Higher values make the CPU value its pieces more, while lower values make it more willing to sacrifice its own pieces.
+* __weightCapture:__ A number between 0 and 1. Determines the CPU's preference for capturing over moving. Defaults to 1 - weightMove if not set. If neither are set, defaults to 0.8.
+* __weightMove:__ A number between 0 and 1. Determines the CPU's preference for moving over capturing. Defaults to 1 - weightCapture if not set. If neither are set, defaults to 0.2.
+* __weightControl:__ A number between 0 and 1. Instructs the CPU to value being able to capture more squares more than being able to move to more squares. Defaults to 1 - weightInfluence if not set. If neither are set, defaults to 0.8.
+* __weightInfluence:__ A number between 0 and 1. Instructs the CPU to value being able to move to more squares more than being able to capture more squares. Defaults to 1 - weightControl if not set. If neither are set, defaults to 0.8.
 
 # The End Conditions
     {
@@ -110,12 +123,11 @@ The Board State sets up the initial state of the board. It states which pieces g
 # Chess Configuration File
     {
 	"board": {
-		"dimensions": 2,
 		"lengths": [8, 8],
 		"adjacencyMatrix": null
 	},
 	"pieces": [{
-			"move": "(0, 1d)",
+			"move": "(0, 1d); (0, 1{2}di)",
 			"capture": "",
 			"moveCapture": "(1, 1d)",
 			"identifier": "p"
