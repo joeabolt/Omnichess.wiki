@@ -72,3 +72,6 @@ For movement vectors, hop captures the piece hopped over, if it is not allied. F
 | | | | | | | |
 |---|---|---|---|---|---|---|
 |G| |p|```(1, 0)+h```| |p|```(1, 0)+h```|
+
+### Initial
+The ```i``` annotation can be appended to vector or vector component to indicate that vector can only be used on this piece's first action. For example, in chess, a pawn can move two squares forward, but only on its first action. This is why a pawn's move vectors are: ```(0, 1d); (0, 1{2}di)```.
